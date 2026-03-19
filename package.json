@@ -1,0 +1,17 @@
+{
+  "name": "pursuit-birthday-app",
+  "version": "1.0.0",
+  "description": "Team celebration app for the Pursuit Fellowship",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["celebration", "birthday", "team"],
+  "author": "Paula Lawton & Pursuit Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2"
+  }
+}

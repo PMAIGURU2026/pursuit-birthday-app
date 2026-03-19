@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👑 Admin Dashboard - Pursuit Celebration</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(255, 105, 180, 0.2);
+      text-align: center;
+    }
+
+    .login-container h1 {
+      color: #FF69B4;
+      margin-bottom: 10px;
+    }
+
+    .login-container p {
+      color: #999;
+      margin-bottom: 30px;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #FFB6C1;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .login-container input:focus {
+      outline: none;
+      border-color: #FF69B4;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .login-container button:hover {
+      opacity: 0.9;
+    }
+
+    .error {
+      color: #D32F2F;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .dashboard {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 2em;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      color: #999;
+      font-size: 0.9em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .stat-card .number {
+      font-size: 2.5em;
+      color: #FF69B4;
+      font-weight: bold;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .controls button:hover {
+      transform: translateY(-2px);
+    }
+
+    .responses-container {
+      display: grid;
+      gap: 20px;
+    }
+
+    .response-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #FF69B4;
+    }
+
+    .response-card h3 {
+      color: #FF69B4;
+      margin-bottom: 10px;
+    }
+
+    .response-card p {
+      color: #666;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    .response-card strong {
+      color: #333;
+    }
+
+    .delete-btn {
+      margin-top: 15px;
+      padding: 8px 16px;
+      background: #ffebee;
+      color: #D32F2F;
+      border: 1px solid #ffcdd2;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: #ffcdd2;
+    }
+
+    .list-item {
+      background: #FFF8DC;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 5px 0;
+      font-size: 0.9em;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+
+    .empty-state h2 {
+      color: #FF69B4;
+      margin-bottom: 10px;
+    }
+
+    @media print {
+      .login-container, .controls, .logout-btn, .delete-btn {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .response-card {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="login-container" id="loginScreen">
+    <h1>👑 Admin Dashboard</h1>
+    <p>Paula's Team Celebration Hub</p>
+    <div class="error" id="loginError"></div>
+    <input type="password" id="passwordInput" placeholder="Enter admin password" autofocus>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard" id="dashboard">
+    <div class="header">
+      <h1>👑 Team Celebration Dashboard</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats" id="statsContainer"></div>
+
+    <div class="controls">
+      <button onclick="refreshData()">🔄 Refresh</button>
+      <button onclick="window.print()">🖨️ Print</button>
+    </div>
+
+    <div id="responsesContainer" class="responses-container"></div>
+  </div>
+
+  <script>
+    const ADMIN_KEY_LOCAL = 'adminKey';
+    let currentKey = null;
+    let allResponses = [];
+
+    function login() {
+      const password = document.getElementById('passwordInput').value;
+      if (password) {
+        currentKey = password;
+        localStorage.setItem(ADMIN_KEY_LOCAL, password);
+        loadDashboard();
+      }
+    }
+
+    function logout() {
+      currentKey = null;
+      localStorage.removeItem(ADMIN_KEY_LOCAL);
+      location.reload();
+    }
+
+    async function loadDashboard() {
+      try {
+        const [responses, stats] = await Promise.all([
+          fetchResponses(),
+          fetchStats()
+        ]);
+
+        allResponses = responses;
+        displayStats(stats);
+        displayResponses(responses);
+
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+      } catch (error) {
+        document.getElementById('loginError').style.display = 'block';
+        document.getElementById('loginError').textContent = error.message;
+      }
+    }
+
+    async function fetchResponses() {
+      const response = await fetch(`/api/responses?key=${currentKey}`);
+      if (!response.ok) throw new Error('Invalid password');
+      return await response.json();
+    }
+
+    async function fetchStats() {
+      const response = await fetch(`/api/stats?key=${currentKey}`);
+      if (!response.ok) throw new Error('Failed to load stats');
+      return await response.json();
+    }
+
+    function displayStats(stats) {
+      const container = document.getElementById('statsContainer');
+      container.innerHTML = `
+        <div class="stat-card">
+          <h3>Total Responses</h3>
+          <div class="number">${stats.totalResponses}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Birthdays This Month</h3>
+          <div class="number">${stats.birthdaysThisMonth}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Gift Links Shared</h3>
+          <div class="number">${stats.giftLinksShared}</div>
+        </div>
+      `;
+    }
+
+    function displayResponses(responses) {
+      const container = document.getElementById('responsesContainer');
+
+      if (responses.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h2>No responses yet</h2>
+            <p>Share the form link to get teammates to respond!</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort by birthday
+      responses.sort((a, b) => {
+        const [mA, dA] = a.birthday.split('/').map(Number);
+        const [mB, dB] = b.birthday.split('/').map(Number);
+        return mA !== mB ? mA - mB : dA - dB;
+      });
+
+      container.innerHTML = responses.map(r => `
+        <div class="response-card">
+          <h3>🎂 ${r.name}</h3>
+          <p><strong>Email:</strong> ${r.email}</p>
+          <p><strong>Birthday:</strong> ${r.birthday || 'Not provided'}</p>
+          
+          ${r.foods && r.foods.length > 0 ? `
+            <p><strong>Favorite Foods:</strong></p>
+            ${r.foods.map(f => `<div class="list-item">🍽️ ${f}</div>`).join('')}
+          ` : ''}
+          
+          ${r.desserts && r.desserts.length > 0 ? `
+            <p><strong>Favorite Desserts:</strong></p>
+            ${r.desserts.map(d => `<div class="list-item">🍰 ${d}</div>`).join('')}
+          ` : ''}
+          
+          ${r.giftLinks && r.giftLinks.length > 0 ? `
+            <p><strong>Gift Wish Links:</strong></p>
+            ${r.giftLinks.map(link => `<div class="list-item">🎁 <a href="${link}" target="_blank">${link}</a></div>`).join('')}
+          ` : ''}
+          
+          <button class="delete-btn" onclick="deleteResponse(${r.id})">🗑️ Delete</button>
+        </div>
+      `).join('');
+    }
+
+    async function deleteResponse(id) {
+      if (confirm('Are you sure you want to delete this response?')) {
+        try {
+          const response = await fetch(`/api/responses/${id}?key=${currentKey}`, {
+            method: 'DELETE'
+          });
+          if (response.ok) {
+            await refreshData();
+          }
+        } catch (error) {
+          alert('Error deleting response');
+        }
+      }
+    }
+
+    async function refreshData() {
+      const [responses, stats] = await Promise.all([
+        fetchResponses(),
+        fetchStats()
+      ]);
+      allResponses = responses;
+      displayStats(stats);
+      displayResponses(responses);
+    }
+
+    // Check if already logged in
+    window.addEventListener('load', () => {
+      const savedKey = localStorage.getItem(ADMIN_KEY_LOCAL);
+      if (savedKey) {
+        currentKey = savedKey;
+        loadDashboard();
+      }
+    });
+  </script>
+</body>
+</html>
